@@ -1,0 +1,48 @@
+% !TEX TS-program = LuaLaTeX+se
+
+\documentclass[12pt, a4paper]{article}
+\usepackage{fontspec}
+\usepackage{fullpage}
+\usepackage{gregoriotex}
+%\pagestyle{empty}
+\usepackage[oldstyle]{libertine}
+\usepackage[francais]{babel}
+\setlength{\parskip}{5 mm}
+
+\begin{document}
+
+%%%%%%% début des réglages divers
+
+\gresetbarspacing{new}
+%\gresethyphen{force}
+\grechangestyle{firstword}{\sc}
+\grechangestyle{annotation}{\sc \small}
+%\grechangestyle{commentary}{\it \footnotesize}
+\grechangestyle{firstword}{\sc}
+\gresetheadercapture{commentary}{grecommentary}{}
+\grechangedim{annotationraise}{-2.5 mm}{scalable}
+\gresetlinesbehindalteration{visible}
+\def\GreStar{*} % pour avoir l'* de la police courrante
+
+%%%%%%% fin des réglages
+
+\gregorioscore[a]{gabc/IN-SuscitaboMihi}
+
+\gregorioscore[a]{gabc/GR-NudusEram}
+
+\gregorioscore[a]{gabc/GR-ProtectorNoster}
+
+\gregorioscore[a]{gabc/AL-BeatusVirMartinus}
+
+\gregorioscore[a]{gabc/CO-Introibo}
+
+\gregorioscore[a]{gabc/CO-Coarctor}
+
+\gregorioscore[a]{gabc/RP-IamNon}
+
+\gregorioscore[a]{gabc/HY-VeniCreator-Solesmes}
+
+\gregorioscore[a]{gabc/AN-SalveRegina-simplex}
+
+
+\end{document}
