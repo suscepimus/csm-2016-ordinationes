@@ -26,7 +26,6 @@
 \grechangestyle{firstword}{\sc}
 \grechangestyle{annotation}{\sc \small}
 \grechangestyle{commentary}{\it\footnotesize}
-\grechangestyle{firstword}{\sc}
 \grechangedim{annotationraise}{-2.5 mm}{scalable}
 \gresetlinesbehindalteration{visible}
 \def\GreStar{*} % pour avoir l'* de la police courrante
@@ -57,7 +56,7 @@
 	%\gregorioscore[a]{gabc/HY-VeniCreator-Solesmes}
 	%\gregorioscore[a]{gabc/AN-SalveRegina-simplex}
 }
-\pdfpagewidth\wd\scorebox
-\pdfpageheight\dimexpr\ht\scorebox+\dp\scorebox\relax
+\pagewidth\wd\scorebox % \pdfpagewidth avant LuaTeX 0.85
+\pageheight\dimexpr\ht\scorebox+\dp\scorebox\relax
 \shipout\box\scorebox
 \end{document}

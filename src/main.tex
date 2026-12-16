@@ -2,11 +2,11 @@
 
 \documentclass[12pt, a4paper]{article}
 \usepackage{fontspec}
-\usepackage{fullpage}
+\usepackage[margin=1in]{geometry} % équivalent de fullpage, absent de la TeX Live
 \usepackage{gregoriotex}
 %\pagestyle{empty}
 \usepackage[oldstyle]{libertine}
-\usepackage[francais]{babel}
+\usepackage[french]{babel}
 \setlength{\parskip}{5 mm}
 
 \begin{document}
@@ -18,7 +18,6 @@
 \grechangestyle{firstword}{\sc}
 \grechangestyle{annotation}{\sc \small}
 %\grechangestyle{commentary}{\it \footnotesize}
-\grechangestyle{firstword}{\sc}
 \gresetheadercapture{commentary}{grecommentary}{}
 \grechangedim{annotationraise}{-2.5 mm}{scalable}
 \gresetlinesbehindalteration{visible}
