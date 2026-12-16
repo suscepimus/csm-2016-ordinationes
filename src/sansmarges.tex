@@ -44,19 +44,28 @@
 \def\grecommentary#1{\grevanillacommentary{#1\/\rule{0pt}{0.8em}}}
 
 
-% décommenter la partition voulue
-\setbox\scorebox=\vbox{\hsize=10.5cm\relax % change the width of the score here
-	%\gregorioscore[a]{gabc/IN-SuscitaboMihi}
-	%\gregorioscore[a]{gabc/GR-NudusEram}
-	%\gregorioscore[a]{gabc/GR-ProtectorNoster}
-	\gregorioscore[a]{gabc/AL-BeatusVirMartinus}
-	%\gregorioscore[a]{gabc/CO-Introibo}
-	%\gregorioscore[a]{gabc/CO-Coarctor}
-	%\gregorioscore[a]{gabc/RP-IamNon}
-	%\gregorioscore[a]{gabc/HY-VeniCreator-Solesmes}
-	%\gregorioscore[a]{gabc/AN-SalveRegina-simplex}
+% Largeur commune des partitions
+\newdimen\scorewidth
+\scorewidth=10.5cm
+
+% Une page par pièce, aux dimensions exactes de sa partition
+% (LuaTeX lit \pagewidth et \pageheight à chaque \shipout)
+\newcommand{\piece}[1]{%
+	\setbox\scorebox=\vbox{\hsize=\scorewidth\relax
+		\gregorioscore[a]{#1}%
+	}%
+	\pagewidth\wd\scorebox
+	\pageheight\dimexpr\ht\scorebox+\dp\scorebox\relax
+	\shipout\box\scorebox
 }
-\pagewidth\wd\scorebox % \pdfpagewidth avant LuaTeX 0.85
-\pageheight\dimexpr\ht\scorebox+\dp\scorebox\relax
-\shipout\box\scorebox
+
+\piece{gabc/IN-SuscitaboMihi}
+\piece{gabc/GR-NudusEram}
+\piece{gabc/GR-ProtectorNoster}
+\piece{gabc/AL-BeatusVirMartinus}
+\piece{gabc/CO-Introibo}
+\piece{gabc/CO-Coarctor}
+\piece{gabc/RP-IamNon}
+\piece{gabc/HY-VeniCreator-Solesmes}
+\piece{gabc/AN-SalveRegina-simplex}
 \end{document}

@@ -5,7 +5,7 @@ Pièces grégoriennes pour les ordinations de la Communauté Saint-Martin en 201
 ## usage
 
 - déroulé complet des pièces : `make main`
-- partition unitaire sans marges : `make sansmarges` (décommenter la pièce voulue dans `src/sansmarges.tex`)
+- partitions sans marges : `make sansmarges` (une page par pièce, à la taille de la partition ; largeur réglée par `\scorewidth` dans `src/sansmarges.tex`)
 - toutes les cibles : `make all`
 - nettoyage des fichiers auxiliaires : `make clean`
 
